@@ -15,7 +15,7 @@ schema_run_python_file = types.FunctionDeclaration(
                 items=types.Schema(
                     type=types.Type.STRING,
                 ),
-                description="contains arguments that are to be passed while executing the python file"
+                description="contains arguments that are to be passed while executing the python file. This parametere is optional"
             )
         },
     ),

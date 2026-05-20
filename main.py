@@ -27,10 +27,18 @@ def main():
     
     prompt = args.user_prompt
     isVerbose = args.verbose
+    isLoopComp = False
     
     messages = [types.Content(role="user", parts=[types.Part(text=prompt)])]
 
-    queryGemini(client, messages, isVerbose, prompt)
+    for _  in range (20):
 
+        queryGemini(client, messages, isVerbose, prompt, isLoopComp)
+        if isLoopComp:
+            break
+    
+    if not isLoopComp:
+        print(f'PROGRAM: something went wrong all iterations completed but no end')
+        sys.exit(1)
 
 main()
