@@ -29,7 +29,7 @@ def queryGemini(client: Client, messages: List[Content], isVerbose: bool, user_p
 
     if not response.function_calls == None:
         for fnCall in response.function_calls: 
-            print(f'Calling function: {fnCall.name}({fnCall.args})')
+            print(f'Calling function: {fnCall.name}')
             func_call_response = callFunction(fnCall)
             messages.append(func_call_response)
             # print(f'TOOL: {func_call_response}')
